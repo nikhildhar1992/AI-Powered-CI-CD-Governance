@@ -1,3 +1,4 @@
+import "./config/loadEnvironment";
 import { CommitAggregator } from "./aggregator/commitAggregator";
 import { LlmProviderFactory } from "./ai/llmProviderFactory";
 import { DashboardDataService } from "./dashboard/dashboardDataService";

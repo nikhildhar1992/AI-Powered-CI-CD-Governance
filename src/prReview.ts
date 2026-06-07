@@ -1,3 +1,4 @@
+import "./config/loadEnvironment";
 import { PullRequestAggregator } from "./aggregator/pullRequestAggregator";
 import { LlmProviderFactory } from "./ai/llmProviderFactory";
 import { PullRequestCommentService } from "./github/pullRequestCommentService";

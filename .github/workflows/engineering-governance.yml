@@ -34,7 +34,7 @@ jobs:
       - name: Run engineering governance analysis
         run: npm run analyze
         env:
-          LLM_PROVIDER: ${{ vars.LLM_PROVIDER || 'gemini' }}
+          LLM_PROVIDER: ${{ vars.LLM_PROVIDER || 'openai' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}

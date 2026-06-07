@@ -87,7 +87,7 @@ The AI layer uses a strategy pattern. Set `LLM_PROVIDER` to:
 - `openai`
 - `anthropic`
 
-Gemini remains the default provider for backward compatibility.
+This project is configured to default to `openai` in GitHub Actions. Locally, the provider is also auto-detected when `OPENAI_API_KEY` is present.
 
 ### Notion Integration
 
@@ -168,13 +168,28 @@ Build TypeScript:
 npm run build
 ```
 
+Create a local env file from the safe template:
+
+```bash
+cp .env.example .env
+```
+
+Then edit `.env` locally and set:
+
+```text
+LLM_PROVIDER=openai
+OPENAI_API_KEY=your-openai-api-key
+```
+
+Do not commit `.env`. Real env files are ignored by git.
+
 ## Environment Variables
 
 | Name | Required | Description |
 | --- | --- | --- |
-| `LLM_PROVIDER` | No | LLM provider strategy. Defaults to `gemini`. Supported values: `gemini`, `openai`, `anthropic`. |
+| `LLM_PROVIDER` | No | LLM provider strategy. GitHub Actions defaults to `openai`; local runs auto-detect `OPENAI_API_KEY` when present. Supported values: `gemini`, `openai`, `anthropic`. |
 | `GEMINI_API_KEY` | When `LLM_PROVIDER=gemini` and commits or PR changes are analyzed | Gemini API key. |
-| `OPENAI_API_KEY` | When `LLM_PROVIDER=openai` | OpenAI API key. |
+| `OPENAI_API_KEY` | When `LLM_PROVIDER=openai` | OpenAI API key. This is the preferred setup for this repository. |
 | `OPENAI_MODEL` | No | Optional OpenAI model override. |
 | `ANTHROPIC_API_KEY` | When `LLM_PROVIDER=anthropic` | Anthropic API key. |
 | `ANTHROPIC_MODEL` | No | Optional Anthropic model override. |
@@ -191,7 +206,7 @@ The analysis reads git history from the current repository. Make sure your local
 
 ```bash
 npm run build
-LLM_PROVIDER=gemini GEMINI_API_KEY=your-api-key npm run analyze
+LLM_PROVIDER=openai OPENAI_API_KEY=your-openai-api-key npm run analyze
 ```
 
 Generated outputs:
@@ -206,7 +221,7 @@ Run PR review mode locally against the latest commit range:
 
 ```bash
 npm run build
-LLM_PROVIDER=gemini GEMINI_API_KEY=your-api-key npm run pr:review
+LLM_PROVIDER=openai OPENAI_API_KEY=your-openai-api-key npm run pr:review
 ```
 
 ## Running Through GitHub Actions
