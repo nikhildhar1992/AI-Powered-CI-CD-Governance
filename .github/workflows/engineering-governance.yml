@@ -34,7 +34,15 @@ jobs:
       - name: Run engineering governance analysis
         run: npm run analyze
         env:
+          LLM_PROVIDER: ${{ vars.LLM_PROVIDER || 'gemini' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
+          NOTION_API_KEY: ${{ secrets.NOTION_API_KEY }}
+          NOTION_DATABASE_ID: ${{ secrets.NOTION_DATABASE_ID }}
+          NOTION_TITLE_PROPERTY: ${{ vars.NOTION_TITLE_PROPERTY }}
 
       - name: Upload markdown report
         if: always()
@@ -42,4 +50,12 @@ jobs:
         with:
           name: daily-engineering-report
           path: reports/*.md
+          if-no-files-found: warn
+
+      - name: Upload dashboard data
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: engineering-dashboard-data
+          path: dashboard-data/*.json
           if-no-files-found: warn

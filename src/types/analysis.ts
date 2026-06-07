@@ -7,6 +7,7 @@ export interface GeminiAnalysisResult {
   riskLevel: RiskLevel;
   securityFindings: string[];
   mentorshipTip: string;
+  technicalDebtWarnings: string[];
 }
 
 export interface GovernanceViolation {

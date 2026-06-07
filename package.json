@@ -5,7 +5,8 @@
   "main": "dist/index.js",
   "scripts": {
     "build": "tsc",
-    "analyze": "node dist/index.js"
+    "analyze": "node dist/index.js",
+    "pr:review": "node dist/prReview.js"
   },
   "keywords": [
     "engineering-governance",
