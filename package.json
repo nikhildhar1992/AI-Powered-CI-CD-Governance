@@ -1,0 +1,26 @@
+{
+  "name": "ai-powered-ci-cd-governance",
+  "version": "1.0.0",
+  "description": "MVP AI-powered engineering governance pipeline for daily GitHub activity.",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "analyze": "node dist/index.js",
+    "pr:review": "node dist/prReview.js"
+  },
+  "keywords": [
+    "engineering-governance",
+    "github-actions",
+    "gemini",
+    "typescript"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^25.9.2",
+    "typescript": "^6.0.3"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2"
+  }
+}

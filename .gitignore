@@ -1,0 +1,8 @@
+node_modules/
+dist/
+reports/
+dashboard-data/
+tmp-dashboard-smoke/
+.env
+.env.local
+.env.*.local
